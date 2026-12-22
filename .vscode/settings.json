@@ -6,6 +6,7 @@
     "tinymist.fontPaths": [
         "${userHome}/typst-fonts"
     ],
+    "tinymist.rootPath": "${workspaceFolder}",
     "tinymist.outputPath": "$root/export/$dir/$name",
     "tinymist.formatterMode": "typstyle",
     "[typst]": {
