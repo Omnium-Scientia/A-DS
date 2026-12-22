@@ -267,7 +267,7 @@ To get a key, we have two possibilities:
 Array size and complexity:
 - $n "elements" - "array of size" m=n$
 
-  This does not work because at the end we will not have any empty space so the get function will not work.
+  This does not work well: when the table is full there is no empty slot left, so an unsuccessful `get` probes all $m$ slots ($Omicron(m)$) instead of stopping early at an empty cell.
 - let's try with $n "elements" - "array of size" m=2n$
 
   Approximately half of our array is empty so $PP(a[i]="null") = 1/2$.

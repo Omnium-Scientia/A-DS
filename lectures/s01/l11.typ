@@ -422,11 +422,13 @@ $
 
 We have a complexity of $Omicron(n^2)$.
 
+_Notes: the algorithm above uses the simple badness $(L - s)^3$ --- the distributed-gap variant presented earlier only changes the badness term in the transition. It also treats the last line like any other line; many formulations exempt the last line from badness entirely (ragged last line)._
+
 Here we only compute the total badness. In an actual problem, we want to have the actual answer: the path. We do the same as every time, go from the end and retrace our steps back.
 
 == Run length encoding (RLE)
 
-Basic RLE: `"AAAB" -> 3(A)B`
+Basic RLE: $"AAAB" -> 3"A"B$ (a single-character group is written without parentheses, as in the transitions below)
 
 RLE we are going to solve:
 

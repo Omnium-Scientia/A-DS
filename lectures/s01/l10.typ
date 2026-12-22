@@ -457,7 +457,7 @@ To get our path when we have $P$, we start from $n$ and follow $P$ step by step 
   )),
 ) <fig-turtle-grid>
 
-We have a turtle on the upper-left corner of a $2D$ grid. This turtle wants to go to the bottom-right corner. She can only go down or right. On each cell there is an amount of salad.
+We have a turtle on the upper-left corner of a $2D$ grid. This turtle wants to go to the bottom-right corner. She can only go down or right. On each cell there is an amount of salad. (The start and end cells, marked with symbols in the figure, contain $0$ salad --- as implied by the computed DP table.)
 
 What is the maximum amount of salad the turtle can eat on her path?
 

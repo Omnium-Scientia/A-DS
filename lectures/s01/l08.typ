@@ -584,7 +584,7 @@ so that the next time we try to do a `find` for any node along this compressed p
 Path compression costs: $tilde(T)("find") = Omicron(log n)$
 
 Path compression + rank heuristics costs:
-$ tilde(T)("find") = Omicron(alpha(m, n)) $ where:
+$ tilde(T)("find") = Omicron(alpha(m, n)) $ @tarjan-van-leeuwen where:
 - $alpha$ is the inverse Ackermann function
 - $n$ is the total number of elements in the whole structure.
 - $m$ is the total number of operations (unions and finds).

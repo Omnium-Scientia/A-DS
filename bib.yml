@@ -229,6 +229,25 @@ okasaki-pfds:
   publisher: Cambridge University Press
   isbn: 978-0-521-66350-2
 
+driscoll-persistence:
+  type: article
+  title: "Making data structures persistent"
+  author:
+    - James R. Driscoll
+    - Neil Sarnak
+    - Daniel D. Sleator
+    - Robert E. Tarjan
+  parent:
+    type: periodical
+    title: "Journal of Computer and System Sciences"
+    volume: 38
+    issue: 1
+  date: 1989
+  page-range: 86-124
+  serial-number:
+    doi: 10.1016/0022-0000(89)90004-4
+  url: https://doi.org/10.1016/0022-0000(89)90004-4
+
 
 ##########################
 # Sources for s01/l08.typ #
@@ -240,6 +259,23 @@ ads-s1-e8:
   date: 2020-10-30
   author: ["Pavel Marvin"]
   url: https://youtu.be/vq5u09x2Kzo
+
+tarjan-van-leeuwen:
+  type: article
+  title: "Worst-case analysis of set union algorithms"
+  author:
+    - Robert E. Tarjan
+    - Jan van Leeuwen
+  parent:
+    type: periodical
+    title: "Journal of the ACM"
+    volume: 31
+    issue: 2
+  date: 1984
+  page-range: 245-281
+  serial-number:
+    doi: 10.1145/322234.322239
+  url: https://doi.org/10.1145/322234.322239
 
 
 ##########################

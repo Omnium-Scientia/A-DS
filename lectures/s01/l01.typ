@@ -181,9 +181,9 @@ A recursive function $f$ is a function that calls itself; to compute its complex
   ],
   [
     Again, we have the same constant number of operations inside $h$, but instead of making one recursive call, we do two of them. The calling tree#footnote(call_tree_note) of the function (@call-2) allows us to compute the number of calls to $h$ by counting its number of nodes. Therefore, our function complexity is the bound on the number of nodes. \
-    We call the total number of nodes $c$. We have:
+    We call the total number of nodes $c$. The tree is not necessarily perfect (because of the floors in $floor(n \/ 2)$), so we upper-bound $c$ by the node count of a perfect tree of height $H$:
     $
-      c = 1 + 2 + 4 + dots.h + 2^H quad "where" H = "tree height"
+      c lt.eq.slant 1 + 2 + 4 + dots.h + 2^H quad "where" H = "tree height"
     $
     In our case, $h(1)$ sits at depth $log_2 n$ and the base-case leaves $h(0)$ sit at depth $H = log_2 n + 1$ (more generally, $H = floor(log_2 n) + 1$). The time complexity of $h$ is:
     $ T(h(n)) = Omicron(2^(log_2 n + 1)) = Omicron(n) $

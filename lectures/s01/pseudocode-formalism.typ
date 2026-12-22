@@ -70,6 +70,7 @@ Following the curried signature style, core algorithmic and data-structure calls
 - *Slices:* Inclusive sub-arrays are written $A_(a..b)$ (containing $A_a, A_(a + 1), dots, A_b$).
 - *Loops:* #text(font: font-mono, size: 0.92em)[*for* i = a..b] iterates inclusively from `a` up to `b`; #text(font: font-mono, size: 0.92em)[*for* i = b *downto* a] iterates inclusively downwards; #text(font: font-mono, size: 0.92em)[*for* x $in$ C] iterates over elements of collection `C`. If `a > b` in an upward loop (or `b < a` in #text(font: font-mono, size: 0.92em)[*downto*]), the loop executes zero times.
 - *Divide-and-conquer ranges:* Recursive range parameters `(l, r)` denote the half-open interval `[l, r)`---that is, `a[l..r - 1]` of length `r - l`, with empty base case `r - l <= 1` and midpoint $m = l + floor((r - l) / 2)$.
+- *Iterative two-pointer searches:* unlike divide-and-conquer ranges, iterative searches (e.g. naive binary search) may use inclusive bounds `(l, r)` with `l = 0, r = n - 1` and loop condition `r - l + 1 >= 1` --- always check the loop invariant stated next to the algorithm to know which convention is in use.
 
 == Operators & Precedence
 

@@ -67,6 +67,8 @@ struct Stack {
 
 In C++, `std::vector` can serve as a stack, and `std::stack` is the standard stack adapter.
 
+_Note: this basic `pop` assumes the stack is non-empty (no underflow check); the dynamic-array version below (Algorithm 33) returns `null` on an empty stack instead._
+
 == Queue
 
 === Definition
@@ -443,7 +445,7 @@ $
 
 _(To support `pop` with shrinking as well, we extend the potential to $phi.alt = abs(2n - "cap")$.)_
 
-Sometimes we can have a zero or negative result; if this happens, it means that our amortised cost is constant.
+The amortised cost $tilde(T)$ of a single operation can sometimes be zero or negative; this simply means that the operation releases potential stored by previous operations --- the invariant $sum tilde(T) gt.eq.slant sum T$ still holds, which is what guarantees $tilde(T) = Omicron(1)$.
 
 This is a very powerful technique, but it requires some insight on how to define the potential function.
 

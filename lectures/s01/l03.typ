@@ -104,7 +104,7 @@ Let's write the algorithm for this sort:
     + quick_sort_2way a m r
 ]
 
-This algorithm actually has a flaw: if pivot $x$ equals the minimum element of $a[l..r-1]$ (including when multiple elements equal $x$), $m$ stays equal to $l$ and `quick_sort_2way a m r` repeats the exact same call `quick_sort_2way a l r` --- guaranteeing infinite recursion when all elements in $a[l..r-1]$ are equal (and degrading to $Omicron(n^2)$ with many duplicate minimums).
+This algorithm actually has a flaw: if pivot $x$ equals the minimum element of $a[l..r-1]$ (including when multiple elements equal $x$), $m$ stays equal to $l$ and `quick_sort_2way a m r` repeats the exact same call `quick_sort_2way a l r` --- guaranteeing infinite recursion when all elements in $a[l..r-1]$ are equal. More generally, whenever the randomly chosen pivot is the minimum of the current subarray the algorithm does not terminate at all (non-termination, not a mere $Omicron(n^2)$ slowdown); with many duplicate minimums the probability of picking such a pivot --- and thus of looping forever --- grows accordingly.
 
 One of the simplest ways to solve this problem is to split the array in three instead of two: one part for the numbers $< x$, one part for the numbers $= x$, and one part for the numbers $> x$.
 
@@ -177,6 +177,8 @@ $
   EE[T(n)] & lt.eq.slant 3n + EE[T(n/3)] + EE[T((2n)/3)]
 $
 
+_Note: the good/bad-split step above is an intuition pump, not a rigorous bound --- for a pivot in the middle third, monotonicity of $EE[T]$ alone only gives $2 EE[T((2n)/3)]$; the tighter form used here additionally relies on the convexity of $EE[T]$. The substitution proof below is rigorous._
+
 Now let's prove that $EE[T(n)] lt.eq.slant c dot n log n$:
 
 $
@@ -245,7 +247,7 @@ Basically, the idea is to do a quick-sort, but instead of recursing on all sub-p
 
 Here we are able to achieve a better complexity than $Omicron(n log n)$ because we make at most one recursive call instead of two like in the quick-sort algorithm (and the three-way partition avoids infinite recursion when all elements equal $x$, returning $x$ immediately if $k$ falls in the $= x$ range).
 
-For a good split (probability $gt.eq.slant 1/3$), at least $n / 3$ elements are discarded; for a bad split (probability $lt.eq.slant 2/3$), at most $n$ elements remain:
+For a good split (probability $gt.eq.slant 1/3$), at least $n / 3$ elements are discarded; for a bad split (probability $lt.eq.slant 2/3$), at most $n - 1$ elements remain (the pivot itself is removed):
 
 $
       EE[T(n)] & lt.eq.slant n + 1/3 EE[T((2n)/3)] + 2/3 EE[T(n)] \

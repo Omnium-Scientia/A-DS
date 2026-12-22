@@ -583,7 +583,7 @@ $
 
 Let's prove that each half $u$ and $v$ is a bitonic sequence and that every element of $u$ is less than or equal to every element of $v$.
 
-We have three possibilities:
+We have three possibilities, illustrated below on 0-1 examples (the same case analysis applies to any bitonic 0-1 sequence, which suffices by the zero-one principle):
 
 - either there were only zeros in $u$ before the comparison:
   - in that case, no element in the first half can be greater than the corresponding one in the second half, so we do not have any swap, and after the comparison no element of $u$ has changed.

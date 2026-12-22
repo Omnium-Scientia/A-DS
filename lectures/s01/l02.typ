@@ -66,6 +66,21 @@ We represent the sorted priority queue as `struct SortedPQ { a: [int], size: int
   ],
 )
 
+The two naive implementations have complementary complexities, which is exactly the trade-off a binary heap resolves:
+
+#align(center, table(
+  columns: (auto, auto, auto),
+  inset: 6pt,
+  stroke: 0.5pt + luma(160),
+  align: (left, center, center),
+  [*Implementation*], [*`insert`*], [*`remove_min`*],
+  [Unsorted array], [$Omicron(1)$], [$Omicron(n)$],
+  [Sorted array (desc)], [$Omicron(n)$], [$Omicron(1)$],
+  [Binary heap (next section)], [$Omicron(log n)$], [$Omicron(log n)$],
+))
+
+_Note: both `remove_min` implementations above assume the priority queue is non-empty (no underflow check)._
+
 === Now let's construct a real binary heap
 
 ==== Heap properties and construction

@@ -693,7 +693,7 @@ How do we decrease the key:
 
 We repeat until the parent is unmarked (and mark it if it is not a root) or we reach a root (roots are never marked).
 
-For the marked nodes we moved to the root, their rank goes from $K^*$ to $K-2$.
+For the marked nodes we moved to the root during the cascade, their rank goes from $K^*$ to $K - 2$: having lost a second child, only $K - 2$ children remain, which is exactly what an unmarked rank-$(K - 2)$ root requires. (The first cut node $X$ itself, if it was marked, goes from $K^*$ to $K - 1$ since it keeps its $K - 1$ children.)
 
 $
   tilde(T) = underbrace(T, = "number of moved marked nodes" + 1 ("for" X) \ = H + 1) + Delta Phi

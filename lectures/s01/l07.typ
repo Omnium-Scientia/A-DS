@@ -533,7 +533,7 @@ Why? In some algorithms it can be useful to keep the previous state in mind and 
 
 To simply fathom this idea, you can think of it as a version control system such as git.
 
-Almost all data structures in the pointer machine model with $Omicron(1)$ in-degree per node can be made persistent with only $Omicron(1)$ amortised time and space overhead per update.
+Almost all data structures in the pointer machine model with $Omicron(1)$ in-degree per node can be made persistent with only $Omicron(1)$ amortised time and space overhead per update @driscoll-persistence.
 
 === Persistent stack
 

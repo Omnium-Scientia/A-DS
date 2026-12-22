@@ -230,8 +230,10 @@ Now we can write our binary search algorithm.
 
 #pseudocode-alg(title: "Binary Search on Answer")[
   + fun bin_search_answer :: good:(int -> bool) -> int
+    + if good 0
+      + return 0 #alg-comment[handles the case find_small_good returns r = 1]
     + r = find_small_good good
-    + l = $floor(r / 2)$ #alg-comment[works because of find_small_good definition]
+    + l = $floor(r / 2)$ #alg-comment[bad: checked by find_small_good, or l = 0 with good(0) = false proven above]
     + *while* $r > l + 1$
       + m = $l + floor((r - l) / 2)$
       + if good m
@@ -240,6 +242,8 @@ Now we can write our binary search algorithm.
         + l = m
     + return r
 ]
+
+_Note: the initial `if good 0` is required for correctness --- without it, when `find_small_good` returns $r = 1$ we would set $l = 0$ with no guarantee that $"good"(0) = "false"$, and the algorithm could return $1$ instead of $0$ (e.g. for the predicate $"good"(x) = (x gt.eq.slant 0)$)._
 
 == Double problem
 
@@ -321,7 +325,7 @@ How to fix this?
 - second option: The safest way
   - instead of a while-loop we can use a for-loop and do a given amount of iterations.
   - e.g. `for i = 0..99` instead of `while` $r - l > epsilon$
-  since each time the difference between $l$ and $r$ is divided by 2, with this for-loop the distance will be divided by $2^100 tilde.eq 10^30$. This is more than enough; 100 may even be too big and time out.
+  since each time the difference between $l$ and $r$ is divided by 2, with this for-loop the distance will be divided by $2^100 tilde.eq 10^30$. This is more than enough; 100 may even be more iterations than needed when evaluating `good` is expensive.
 
 #pseudocode-alg(title: "Binary Search (Fixed Iterations)")[
   + fun bin_search_iters :: good:(float -> bool) -> float
@@ -384,10 +388,10 @@ But if we can only compute the value of the given point:
   - $m_2 = l + (2(r - l)) / 3$
 - now we compute $f(m_1)$ and $f(m_2)$
   - if $f(m_1) gt.eq.slant f(m_2)$
-    - it means that the function is decreasing in $m_2$
+    - the maximum lies at or before $m_2$ (both points cannot be on the increasing side)
     - $r = m_2$
   - else
-    - it means that the function is increasing in $m_1$
+    - the maximum lies at or after $m_1$
     - $l = m_1$
 
 At each step, we decrease the length of the segment by $1/3$ (to $2/3$ of its previous length).
@@ -399,8 +403,8 @@ The tricky part here is to choose $m_1$ and $m_2$, because in a case where the d
 Most of the computation time here is spent evaluating $f$ at $m_1$ and $m_2$.
 
 To save time, the idea is to choose our $m$ carefully so that only 1 of them changes at each iteration, i.e.:
-- if $r = m_2$, $m_1$ becomes $m_2$ in the next iteration. Therefore the value of $f(m_2)$ is already known from the previous iteration, so we can save lots of time.
-- if $l = m_1$, $m_2$ becomes $m_1$ in the next iteration. In this case we already know the value of $f(m_1)$.
+- if $r = m_2$, the old $m_1$ becomes the new $m_2$ in the next iteration. Therefore the value of $f(m_1)$ is already known from the previous iteration and does not need to be recomputed, so we can save lots of time.
+- if $l = m_1$, the old $m_2$ becomes the new $m_1$ in the next iteration. In this case we already know the value of $f(m_2)$.
 
 In order to do that, we want to find $alpha$ such that:
 

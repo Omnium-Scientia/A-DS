@@ -119,6 +119,9 @@
 
     If you have a comment, an observation, or find an error, please reach out to us via the project GitHub or send a mail to \[contact at buzzybis.com\]. \
     As this project is open to contributions, you are encouraged to propose fixes for observed issues or suggest additional content relevant to a chapter. Contributions are encouraged but shall be justified using logical or mathematical arguments or by referring to existing literature.
+
+    // Draft attribution wording — pending Pavel Marvin's feedback; adjust per his preference before publishing.
+    This course is based on the A&DS video course by Pavel Marvin.
   ])
   align(right, line(length: 60%, stroke: 1pt + rgb("#000000")))
   pagebreak()

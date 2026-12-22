@@ -518,6 +518,8 @@ $
   ) quad "where" (A, B) = D[X \\ {i}]
 $
 
+_Notes: we assume $forall i, w_i lt.eq.slant S$ (an item heavier than $S$ can never fit, so no solution exists). Also, the base case $D[emptyset] = (1, 0)$ means the empty set "uses" one empty knapsack, so for $n = 0$ the answer would read $1$ instead of $0$ --- irrelevant in practice but worth knowing._
+
 Our number of incoming transitions into a state is now at most $n$ (one per element $i in X$) instead of $2^n$.
 
 With this technique, we obtain a complexity of $Omicron(2^n dot n)$. The final answer is the $A$ component of $D[{0..n-1}]$ (i.e. $D[2^n - 1]$).

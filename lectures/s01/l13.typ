@@ -317,7 +317,7 @@ To achieve the `comp` function, we could iterate over the bits. But let's use bi
     x = 00111101100110
   $
 
-  Where a $1$ in $x$ means that we have $b_(i,p) = 0, b_(i,q) = 0$. Now, we need to check if all our $1$s can be split into pairs. The easiest way to do this is to divide $x$ by $3$. Because $11_2 = 3_10$.
+  Where a $1$ in $x$ means that we have $b_(i,p) = 0, b_(i,q) = 0$. Now, we need to check if all our $1$s can be split into adjacent pairs (one vertical tile per pair). The trick is to divide $x$ by $3$, because a pair of adjacent $1$s is $11_2 = 3_10$: if the $1$s are pairable, then $x$ is a sum of shifted $3$s, hence $x mod 3 = 0$.
 
   $
       x & = 00111101100110 \
@@ -326,7 +326,7 @@ To achieve the `comp` function, we could iterate over the bits. But let's use bi
 
   So, if $x mod 3 != 0$, it means that we cannot divide all our $1$s into pairs.
 
-  Then, we want to check that $y = x/3$ does not have two consecutive $1$s. To do that we check that $y \& (y "<<" 1) = 0$ (rejecting if $y \& (y "<<" 1) != 0$).
+  Then, we want to check that $y = x/3$ does not have two consecutive $1$s. To do that we check that $y \& (y "<<" 1) = 0$ (rejecting if $y \& (y "<<" 1) != 0$). This second check is necessary because divisibility by $3$ alone is not sufficient (counter-example: $x = 1001_2 = 9$ is divisible by $3$ but its $1$s are not pairable). The reason it works: if $y$ has no adjacent $1$s, then $3y = y + (y "<<" 1)$ produces no carries, so $x = y | (y "<<" 1)$ and every $1$ of $y$ yields an adjacent pair of $1$s in $x$; conversely, any pairable $x$ gives such a $y$.
 
 We have our `comp` function working in $Omicron(1)$:
 
